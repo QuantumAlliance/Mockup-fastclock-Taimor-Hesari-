@@ -129,38 +129,80 @@
     <div style="display:flex;min-height:calc(100vh - 76px)">
       <div style="width:272px;flex:none;border-right:1px solid #e6e9f0;padding:34px 26px;text-align:center">
         <div style="width:80px;height:80px;margin:0 auto 14px;border-radius:50%;background:#e9f0ff;color:#2f4fd8;font-family:'Poppins',sans-serif;font-size:24px;font-weight:600;display:grid;place-items:center">UW</div>
-        <div style="font-size:13.5px;font-weight:700;color:#2f4fd8">United Wellness Group</div>
-        <div style="font-size:11.5px;color:#8b93a7;margin-top:5px">No scheduled shifts</div>
-        <button style="margin-top:18px;width:100%;padding:9px;border-radius:7px;border:1px solid #46c07d;background:#fff;color:#249256;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="background:#f2fbf6">Start unscheduled shift</button>
+        <div style="font-size:14.5px;font-weight:700;color:#2f4fd8">United Wellness Group</div>
+        <div style="font-size:12.5px;color:#8b93a7;margin-top:5px">No scheduled shifts</div>
+        <button style="margin-top:18px;width:100%;padding:10px;border-radius:7px;border:1px solid #46c07d;background:#fff;color:#249256;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="background:#f2fbf6">Start unscheduled shift</button>
       </div>
-      <div style="flex:1;min-width:0;padding:30px 30px 50px">
-        <div style="display:flex;align-items:flex-start;margin-bottom:22px">
-          <h1 style="margin:0;font-family:'Poppins',sans-serif;font-size:29px;font-weight:700;letter-spacing:-.02em;color:#14224a">Dashboard</h1>
+      <div style="flex:1;min-width:0;padding:40px 56px 60px">
+        <div style="max-width:1600px;margin:0 auto">
+        <div style="display:flex;align-items:flex-start;margin-bottom:26px">
+          <h1 style="margin:0;font-family:'Poppins',sans-serif;font-size:32px;font-weight:700;letter-spacing:-.02em;color:#14224a">Dashboard</h1>
           <div style="margin-left:auto;display:flex;gap:7px">
-            <button title="Refresh" style="width:28px;height:28px;border-radius:6px;border:1px solid #e0e4ee;background:#f7f8fc;cursor:pointer;color:#5a6685;display:grid;place-items:center"><svg width="13" height="13" viewBox="0 0 14 14"><path d="M12 7a5 5 0 1 1-1.7-3.8" fill="none" stroke="currentColor" stroke-width="1.4"></path><polyline points="12,1.4 12,4.1 9.3,4.1" fill="none" stroke="currentColor" stroke-width="1.4"></polyline></svg></button>
-            <button title="Collapse" style="width:28px;height:28px;border-radius:6px;border:1px solid #e0e4ee;background:#f7f8fc;cursor:pointer;color:#5a6685;display:grid;place-items:center"><svg width="11" height="11" viewBox="0 0 10 10"><polyline points="1.5,6.5 5,3 8.5,6.5" fill="none" stroke="currentColor" stroke-width="1.6"></polyline></svg></button>
+            <button title="Refresh" style="width:30px;height:30px;border-radius:6px;border:1px solid #e0e4ee;background:#f7f8fc;cursor:pointer;color:#5a6685;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M12 7a5 5 0 1 1-1.7-3.8" fill="none" stroke="currentColor" stroke-width="1.4"></path><polyline points="12,1.4 12,4.1 9.3,4.1" fill="none" stroke="currentColor" stroke-width="1.4"></polyline></svg></button>
+            <button title="Collapse" style="width:30px;height:30px;border-radius:6px;border:1px solid #e0e4ee;background:#f7f8fc;cursor:pointer;color:#5a6685;display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 10 10"><polyline points="1.5,6.5 5,3 8.5,6.5" fill="none" stroke="currentColor" stroke-width="1.6"></polyline></svg></button>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px">
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px">
           <sc-for list="{{ meColumns }}" as="col" hint-placeholder-count="3">
             <div>
-              <div style="font-size:12.5px;font-weight:700;color:#2f4fd8;margin-bottom:11px">{{ col.title }}</div>
-              <div style="display:flex;flex-direction:column;gap:11px">
+              <div style="font-size:13.5px;font-weight:700;color:#2f4fd8;margin-bottom:13px">{{ col.title }}</div>
+              <div style="display:flex;flex-direction:column;gap:12px">
                 <sc-for list="{{ col.cards }}" as="c" hint-placeholder-count="3">
-                  <div onClick="{{ c.open }}" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #eceef5;border-radius:9px;padding:13px 14px;box-shadow:0 1px 3px rgba(20,34,74,.06);cursor:pointer" style-hover="border-color:#c9d3f5;box-shadow:0 3px 10px rgba(20,34,74,.09)">
-                    <span style="width:32px;height:32px;flex:none;border-radius:9px;display:grid;place-items:center;background:{{ c.iconBg }}">
-                      <svg width="17" height="17" viewBox="0 0 16 16"><path d="{{ c.path }}" fill="none" stroke="{{ c.iconFg }}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+                  <div onClick="{{ c.open }}" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #eceef5;border-radius:10px;padding:15px 16px;box-shadow:0 1px 3px rgba(20,34,74,.06);cursor:pointer" style-hover="border-color:#c9d3f5;box-shadow:0 3px 10px rgba(20,34,74,.09)">
+                    <span style="width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;background:{{ c.iconBg }}">
+                      <svg width="19" height="19" viewBox="0 0 16 16"><path d="{{ c.path }}" fill="none" stroke="{{ c.iconFg }}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"></path></svg>
                     </span>
                     <span style="flex:1;min-width:0">
-                      <span style="display:block;font-size:12.5px;font-weight:700;color:#2f4fd8">{{ c.title }}</span>
-                      <span style="display:block;font-size:11px;color:#8b93a7;margin-top:2px">{{ c.sub }}</span>
+                      <span style="display:block;font-size:13.5px;font-weight:700;color:#2f4fd8">{{ c.title }}</span>
+                      <span style="display:block;font-size:12px;color:#8b93a7;margin-top:3px">{{ c.sub }}</span>
                     </span>
-                    <svg width="11" height="11" viewBox="0 0 12 12" style="flex:none;opacity:.4"><polyline points="1.5,3.5 6,8 10.5,3.5" fill="none" stroke="#14224a" stroke-width="1.6"></polyline></svg>
+                    <svg width="12" height="12" viewBox="0 0 12 12" style="flex:none;opacity:.4"><polyline points="1.5,3.5 6,8 10.5,3.5" fill="none" stroke="#14224a" stroke-width="1.6"></polyline></svg>
                   </div>
                 </sc-for>
               </div>
             </div>
           </sc-for>
+        </div>
+
+        <div style="margin-top:32px;border:1px solid #e6e9f0;border-radius:9px;overflow:hidden">
+          <button onClick="{{ toggleCal }}" style="display:flex;align-items:center;width:100%;padding:16px 20px;border:0;background:#f7f8fc;cursor:pointer;text-align:left">
+            <span style="font-family:'Poppins',sans-serif;font-size:18px;font-weight:700;color:#14224a">Calendar</span>
+            <span style="margin-left:auto;width:30px;height:30px;border-radius:6px;background:#f1efff;color:#5b2ee6;display:grid;place-items:center">
+              <svg width="12" height="12" viewBox="0 0 10 10" style="transform:{{ calArrow }}"><polyline points="1.5,3.5 5,7 8.5,3.5" fill="none" stroke="currentColor" stroke-width="1.7"></polyline></svg>
+            </span>
+          </button>
+          <sc-if value="{{ isCalOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:24px 24px 28px;border-top:1px solid #eef0f6">
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-bottom:18px">
+              <div style="display:flex;align-items:center;gap:9px;border:1px solid #e0e4ee;border-radius:7px;padding:8px 12px">
+                <button style="border:0;background:transparent;padding:0;cursor:pointer;color:#5b2ee6;display:grid;place-items:center"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="6.5,1.5 3,5 6.5,8.5" fill="none" stroke="currentColor" stroke-width="1.7"></polyline></svg></button>
+                <span style="font-size:13.5px;font-weight:600;color:#14224a;white-space:nowrap">27 Jul – 2 Aug</span>
+                <button style="border:0;background:transparent;padding:0;cursor:pointer;color:#5b2ee6;display:grid;place-items:center"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="3.5,1.5 7,5 3.5,8.5" fill="none" stroke="currentColor" stroke-width="1.7"></polyline></svg></button>
+              </div>
+              <button style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:7px;border:0;background:#f1efff;color:#5b2ee6;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#eae4ff"><svg width="14" height="14" viewBox="0 0 16 16"><rect x="2.2" y="3.6" width="11.6" height="9.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.3"></rect><line x1="2.2" y1="6.6" x2="13.8" y2="6.6" stroke="currentColor" stroke-width="1.3"></line></svg>Upcoming Shifts</button>
+              <button style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:7px;border:0;background:#f1efff;color:#5b2ee6;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#eae4ff"><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="5.4" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M3 13.6c0-2.5 2.2-3.8 5-3.8s5 1.3 5 3.8" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>Available Shifts</button>
+              <button style="padding:10px 16px;border-radius:7px;border:0;background:#f1efff;color:#5b2ee6;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#eae4ff">Request Time Off</button>
+            </div>
+            <div style="font-size:12.5px;color:#8b93a7;margin-bottom:20px">Weekly total: 0 shifts · 0h</div>
+            <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px">
+              <sc-for list="{{ calDays }}" as="d" hint-placeholder-count="7">
+                <div>
+                  <div style="padding-bottom:10px;border-bottom:{{ d.bd }};margin-bottom:15px">
+                    <span style="font-size:13px;font-weight:700;color:{{ d.fg }}">{{ d.d }} </span><span style="font-size:13px;color:#8b93a7">{{ d.n }}</span>
+                  </div>
+                  <div style="height:100px;border:1px solid #eceef5;border-radius:8px;background:#fafbfd;margin-bottom:11px"></div>
+                  <div style="font-size:11px;color:#8b93a7;margin-bottom:8px">Scheduled this day</div>
+                  <div style="display:flex">
+                    <sc-for list="{{ d.av }}" as="a" hint-placeholder-count="2">
+                      <span style="width:24px;height:24px;border-radius:50%;background:{{ a.bg }};color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;margin-left:-6px;border:1.5px solid #fff">{{ a.t }}</span>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+        </div>
         </div>
       </div>
     </div>
@@ -262,19 +304,65 @@
     </sc-if>
 
     <sc-if value="{{ isTask }}" hint-placeholder-val="{{ false }}">
-    <div style="padding:40px 44px 60px">
-      <div style="display:flex;align-items:center;margin-bottom:20px">
-        <h1 style="margin:0;font-family:'Poppins',sans-serif;font-size:27px;font-weight:700;color:#14224a;letter-spacing:-.02em">Tasks</h1>
-        <button onClick="{{ openTask }}" style="margin-left:auto;padding:9px 17px;border-radius:7px;border:0;background:#1a55b8;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#14428f">Add task</button>
+    <div style="padding:40px 56px 60px">
+      <div style="max-width:1600px;margin:0 auto">
+      <div style="display:flex;align-items:center;margin-bottom:24px">
+        <h1 style="margin:0;font-family:'Poppins',sans-serif;font-size:29px;font-weight:700;color:#14224a;letter-spacing:-.02em">Tasks</h1>
+        <span style="margin-left:auto;position:relative">
+          <button onClick="{{ toggleTkAdd }}" style="padding:10px 18px;border-radius:7px;border:0;background:#1a55b8;color:#fff;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px" style-hover="background:#14428f">Add task<svg width="9" height="9" viewBox="0 0 10 10"><polyline points="1.5,3.5 5,7 8.5,3.5" fill="none" stroke="currentColor" stroke-width="1.7"></polyline></svg></button>
+          <sc-if value="{{ tkmAdd }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:44px;right:0;z-index:60;width:220px;background:#fff;border:1px solid #e6e9f0;border-radius:8px;box-shadow:0 14px 38px rgba(20,34,74,.2);padding:6px">
+              <button onClick="{{ openTask }}" style="display:block;width:100%;padding:9px 12px;border:0;border-radius:5px;background:transparent;cursor:pointer;text-align:left;font-size:12.5px;color:#1e2a44" style-hover="background:#f4f6fb">Tasks for a whole area</button>
+              <button onClick="{{ openTask }}" style="display:block;width:100%;padding:9px 12px;border:0;border-radius:5px;background:transparent;cursor:pointer;text-align:left;font-size:12.5px;color:#1e2a44" style-hover="background:#f4f6fb">A task for me</button>
+              <button onClick="{{ openTask }}" style="display:block;width:100%;padding:9px 12px;border:0;border-radius:5px;background:transparent;cursor:pointer;text-align:left;font-size:12.5px;color:#1e2a44" style-hover="background:#f4f6fb">A task for someone else</button>
+            </div>
+          </sc-if>
+        </span>
       </div>
       <div style="display:flex;align-items:center;gap:9px;margin-bottom:26px;flex-wrap:wrap">
-        <button style="display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:6px;border:0;background:#f1efff;color:#5b2ee6;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">
-          <svg width="11" height="11" viewBox="0 0 12 12"><path d="M6 11S2 7.4 2 5a4 4 0 0 1 8 0c0 2.4-4 6-4 6z" fill="none" stroke="#5b2ee6" stroke-width="1.4"></path></svg>
-          Blacktown Pric…<svg width="8" height="8" viewBox="0 0 10 10" style="vertical-align:middle;margin-left:6px"><polyline points="1.5,3.5 5,7 8.5,3.5" fill="none" stroke="currentColor" stroke-width="1.6"></polyline></svg>
-        </button>
-        <button style="width:28px;height:28px;border-radius:6px;border:1px solid #e6e9f0;background:#fff;cursor:pointer;color:#5a6685;display:grid;place-items:center"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="6.5,1.5 3,5 6.5,8.5" fill="none" stroke="currentColor" stroke-width="1.6"></polyline></svg></button>
-        <button style="display:flex;align-items:center;padding:6px 11px;border-radius:6px;border:0;background:#f4f6fb;color:#334063;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:6px"><rect x="1.6" y="3.2" width="10.8" height="9.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"></rect><line x1="1.6" y1="6.2" x2="12.4" y2="6.2" stroke="currentColor" stroke-width="1.3"></line><line x1="4.6" y1="1.6" x2="4.6" y2="3.6" stroke="currentColor" stroke-width="1.3"></line><line x1="9.4" y1="1.6" x2="9.4" y2="3.6" stroke="currentColor" stroke-width="1.3"></line></svg>Sun, 26 Jul 2026<svg width="8" height="8" viewBox="0 0 10 10" style="vertical-align:middle;margin-left:6px"><polyline points="1.5,3.5 5,7 8.5,3.5" fill="none" stroke="currentColor" stroke-width="1.6"></polyline></svg></button>
-        <button style="width:28px;height:28px;border-radius:6px;border:1px solid #e6e9f0;background:#fff;cursor:pointer;color:#5a6685;display:grid;place-items:center"><svg width="10" height="10" viewBox="0 0 10 10"><polyline points="3.5,1.5 7,5 3.5,8.5" fill="none" stroke="currentColor" stroke-width="1.6"></polyline></svg></button>
+        <span style="position:relative;display:flex">
+          <button onClick="{{ openTaskLocModal }}" title="View location" style="display:flex;align-items:center;padding:6px 0 6px 11px;border-radius:6px 0 0 6px;border:0;background:#f1efff;color:#5b2ee6;cursor:pointer">
+            <svg width="11" height="11" viewBox="0 0 12 12"><path d="M6 11S2 7.4 2 5a4 4 0 0 1 8 0c0 2.4-4 6-4 6z" fill="none" stroke="#5b2ee6" stroke-width="1.4"></path></svg>
+          </button>
+          <button onClick="{{ toggleTkLoc }}" style="display:flex;align-items:center;gap:7px;padding:6px 11px 6px 6px;border-radius:0 6px 6px 0;border:0;background:#f1efff;color:#5b2ee6;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap">
+            {{ taskLoc }}<svg width="8" height="8" viewBox="0 0 10 10" style="vertical-align:middle;margin-left:2px"><polyline points="1.5,3.5 5,7 8.5,3.5" fill="none" stroke="currentColor" stroke-width="1.6"></polyline></svg>
+          </button>
+          <sc-if value="{{ tkmLoc }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:34px;left:0;z-index:60;background:#fff;border:1px solid #e6e9f0;border-radius:8px;box-shadow:0 14px 38px rgba(20,34,74,.2);width:230px;padding:8px 0">
+              <div style="padding:0 10px 8px">
+                <label style="display:flex;align-items:center;gap:8px;border:1px solid #e0e4ee;border-radius:6px;padding:7px 10px" style-focus="border-color:#2f4fd8">
+                  <svg width="12" height="12" viewBox="0 0 14 14" style="opacity:.45"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#14224a" stroke-width="1.5"></circle><line x1="9.4" y1="9.4" x2="13" y2="13" stroke="#14224a" stroke-width="1.5"></line></svg>
+                  <input placeholder="Search" style="flex:1;border:0;outline:none;font-size:12px;background:transparent">
+                </label>
+              </div>
+              <div style="max-height:220px;overflow:auto">
+                <sc-for list="{{ tkLocOptions }}" as="l" hint-placeholder-count="10">
+                  <button onClick="{{ l.pick }}" style="display:block;width:100%;padding:9px 14px;border:0;background:transparent;cursor:pointer;text-align:left;font-size:12.5px;font-weight:{{ l.w }};color:{{ l.fg }}" style-hover="background:#f4f6fb">{{ l.n }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </span>
+        <span style="position:relative">
+          <button onClick="{{ toggleTkDate }}" style="display:flex;align-items:center;padding:6px 11px;border-radius:6px;border:0;background:#f4f6fb;color:#334063;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap"><svg width="12" height="12" viewBox="0 0 14 14" style="vertical-align:middle;margin-right:6px"><rect x="1.6" y="3.2" width="10.8" height="9.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"></rect><line x1="1.6" y1="6.2" x2="12.4" y2="6.2" stroke="currentColor" stroke-width="1.3"></line><line x1="4.6" y1="1.6" x2="4.6" y2="3.6" stroke="currentColor" stroke-width="1.3"></line><line x1="9.4" y1="1.6" x2="9.4" y2="3.6" stroke="currentColor" stroke-width="1.3"></line></svg>Wed, 29 Jul 2026<svg width="8" height="8" viewBox="0 0 10 10" style="vertical-align:middle;margin-left:6px"><polyline points="1.5,3.5 5,7 8.5,3.5" fill="none" stroke="currentColor" stroke-width="1.6"></polyline></svg></button>
+          <sc-if value="{{ tkmDate }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:34px;left:0;z-index:60;background:#fff;border:1px solid #e6e9f0;border-radius:8px;box-shadow:0 14px 38px rgba(20,34,74,.2);width:280px;padding:14px;overflow:hidden">
+              <div style="display:flex;align-items:center;gap:10px;margin:-14px -14px 12px;padding:14px;background:#5b2ee6">
+                <button style="width:22px;height:22px;border:0;background:transparent;cursor:pointer;color:#fff;display:grid;place-items:center"><svg width="9" height="9" viewBox="0 0 10 10"><polyline points="6.5,1.5 3,5 6.5,8.5" fill="none" stroke="currentColor" stroke-width="1.7"></polyline></svg></button>
+                <span style="flex:1;text-align:center;font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600;color:#fff">Jul 2026</span>
+                <button style="width:22px;height:22px;border:0;background:transparent;cursor:pointer;color:#fff;display:grid;place-items:center"><svg width="9" height="9" viewBox="0 0 10 10"><polyline points="3.5,1.5 7,5 3.5,8.5" fill="none" stroke="currentColor" stroke-width="1.7"></polyline></svg></button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">
+                <sc-for list="{{ scDowNames }}" as="d" hint-placeholder-count="7">
+                  <div style="text-align:center;font-size:10.5px;font-weight:600;color:#4a5674;padding-bottom:6px">{{ d }}</div>
+                </sc-for>
+                <sc-for list="{{ tkMonth }}" as="c" hint-placeholder-count="35">
+                  <button onClick="{{ closeTkMenu }}" style="aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;font-size:11.5px;font-weight:{{ c.w }};background:{{ c.bg }};color:{{ c.fg }}" style-hover="background:#f1efff">{{ c.num }}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </span>
         <button style="width:28px;height:28px;border-radius:6px;border:1px solid #e6e9f0;background:#f7f8fc;cursor:pointer;color:#5a6685;display:grid;place-items:center"><svg width="13" height="13" viewBox="0 0 14 14"><path d="M12 7a5 5 0 1 1-1.7-3.8" fill="none" stroke="currentColor" stroke-width="1.4"></path><polyline points="12,1.4 12,4.1 9.3,4.1" fill="none" stroke="currentColor" stroke-width="1.4"></polyline></svg></button>
         <label style="margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid #e0e4ee;border-radius:7px;padding:7px 11px;width:250px" style-focus="border-color:#2f4fd8">
           <svg width="13" height="13" viewBox="0 0 14 14" style="opacity:.45"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#14224a" stroke-width="1.5"></circle><line x1="9.4" y1="9.4" x2="13" y2="13" stroke="#14224a" stroke-width="1.5"></line></svg>
@@ -294,6 +382,7 @@
         </sc-for>
       </div>
       <div style="margin-top:60px;text-align:center;color:#a7aec1;font-size:12px">Select a date with scheduled shifts to see location task lists.</div>
+      </div>
     </div>
     </sc-if>
 
@@ -1685,21 +1774,82 @@
   </sc-if>
 
   <sc-if value="{{ mTask }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(20,34,74,.34);z-index:70;display:grid;place-items:center;padding:26px;overflow:auto">
+      <div style="width:480px;max-width:100%;max-height:88vh;overflow:auto;background:#fff;border-radius:10px;box-shadow:0 24px 60px rgba(20,34,74,.28)">
+        <div style="display:flex;align-items:center;padding:20px 24px;border-bottom:1px solid #eef0f6">
+          <h2 style="margin:0;font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;color:#14224a">Add task</h2>
+          <button onClick="{{ closeModal }}" style="margin-left:auto;border:0;background:transparent;cursor:pointer;color:#5b2ee6;display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 12 12"><line x1="2.2" y1="2.2" x2="9.8" y2="9.8" stroke="currentColor" stroke-width="1.6"></line><line x1="9.8" y1="2.2" x2="2.2" y2="9.8" stroke="currentColor" stroke-width="1.6"></line></svg></button>
+        </div>
+        <div style="padding:22px 24px">
+          <label style="display:block;margin-bottom:5px"><span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">Task</span><input placeholder="Please input" style="width:100%;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;outline:none" style-focus="border-color:#2f4fd8"></label>
+          <div style="font-size:11px;color:#8b93a7;margin-bottom:20px">You have 64 characters remaining</div>
+
+          <label style="display:flex;align-items:flex-start;gap:9px;margin-bottom:24px;cursor:pointer">
+            <input type="checkbox" style="margin-top:2px;accent-color:#5b2ee6">
+            <span>
+              <span style="display:block;font-size:12.5px;font-weight:700;color:#14224a">Add to labor model</span>
+              <span style="display:block;font-size:11px;color:#8b93a7;margin-top:2px">Factor tasks into your required staff in Business Insights</span>
+            </span>
+          </label>
+
+          <span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">Subtasks</span>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <input placeholder="Please input" style="flex:1;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;outline:none" style-focus="border-color:#2f4fd8">
+            <button style="width:34px;height:34px;flex:none;border:1px solid #e0e4ee;border-radius:6px;background:#fff;cursor:pointer;color:#8b93a7;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="3" cy="7" r="1.1" fill="currentColor"></circle><circle cx="7" cy="7" r="1.1" fill="currentColor"></circle><circle cx="11" cy="7" r="1.1" fill="currentColor"></circle></svg></button>
+          </div>
+          <button style="width:26px;height:26px;border:1px dashed #c9d3f5;border-radius:6px;background:transparent;cursor:pointer;color:#5b2ee6;display:grid;place-items:center;margin:0 auto 24px" style-hover="background:#f7f5ff">+</button>
+
+          <label style="display:block;margin-bottom:20px"><span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">Assign to</span><select style="width:100%;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;color:#8b93a7;outline:none"><option>Select</option></select></label>
+
+          <label style="display:block;margin-bottom:20px"><span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">Start time</span>
+            <select style="width:100%;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;color:#14224a;outline:none"><option>12:00 AM</option></select>
+          </label>
+
+          <label style="display:block;margin-bottom:20px"><span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">Repeat</span>
+            <select style="width:100%;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;color:#14224a;outline:none"><option>Don't repeat</option></select>
+          </label>
+
+          <label style="display:block"><span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">Date</span>
+            <div style="position:relative">
+              <input value="29 Jul 2026" style="width:100%;padding:10px 38px 10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;outline:none;color:#14224a">
+              <svg width="15" height="15" viewBox="0 0 14 14" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#8b93a7"><rect x="1.6" y="3.2" width="10.8" height="9.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"></rect><line x1="1.6" y1="6.2" x2="12.4" y2="6.2" stroke="currentColor" stroke-width="1.3"></line><line x1="4.6" y1="1.6" x2="4.6" y2="3.6" stroke="currentColor" stroke-width="1.3"></line><line x1="9.4" y1="1.6" x2="9.4" y2="3.6" stroke="currentColor" stroke-width="1.3"></line></svg>
+            </div>
+          </label>
+        </div>
+        <div style="display:flex;gap:9px;justify-content:flex-end;padding:16px 24px;border-top:1px solid #eef0f6">
+          <button style="padding:9px 18px;border-radius:6px;border:0;background:#eceef3;color:#a7aec1;font-size:12.5px;font-weight:700;cursor:not-allowed">Delete</button>
+          <button onClick="{{ closeModal }}" style="padding:9px 22px;border-radius:6px;border:0;background:#5b2ee6;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="background:#4a23c4">Done</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ mTaskLoc }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeModal }}" style="position:fixed;inset:0;background:rgba(20,34,74,.34);z-index:70;display:grid;place-items:center;padding:26px">
-      <div style="width:340px;max-width:100%;background:#fff;border-radius:10px;box-shadow:0 24px 60px rgba(20,34,74,.28);overflow:hidden">
-        <div style="display:flex;align-items:center;padding:16px 18px;border-bottom:1px solid #eef0f6">
-          <h2 style="margin:0 auto;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;color:#14224a">Add Task</h2>
-          <button onClick="{{ closeModal }}" style="border:0;background:transparent;cursor:pointer;color:#8b93a7;display:grid;place-items:center"><svg width="11" height="11" viewBox="0 0 12 12"><line x1="2.2" y1="2.2" x2="9.8" y2="9.8" stroke="currentColor" stroke-width="1.6"></line><line x1="9.8" y1="2.2" x2="2.2" y2="9.8" stroke="currentColor" stroke-width="1.6"></line></svg></button>
+      <div style="width:520px;max-width:100%;background:#fff;border-radius:10px;box-shadow:0 24px 60px rgba(20,34,74,.28);overflow:hidden">
+        <div style="display:flex;align-items:center;padding:18px 22px;border-bottom:1px solid #eef0f6">
+          <h2 style="margin:0;font-family:'Poppins',sans-serif;font-size:18px;font-weight:700;color:#14224a">{{ taskLoc }}</h2>
+          <button onClick="{{ closeModal }}" style="margin-left:auto;border:0;background:transparent;cursor:pointer;color:#8b93a7;display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 12 12"><line x1="2.2" y1="2.2" x2="9.8" y2="9.8" stroke="currentColor" stroke-width="1.6"></line><line x1="9.8" y1="2.2" x2="2.2" y2="9.8" stroke="currentColor" stroke-width="1.6"></line></svg></button>
         </div>
-        <div style="padding:18px">
-          <label style="display:block;margin-bottom:13px"><span style="display:block;font-size:10.5px;font-weight:700;color:#1a55b8;margin-bottom:5px">Task Title</span><input placeholder="e.g. Pack up the café after closing." style="width:100%;padding:9px 11px;border:1px solid #e0e4ee;border-radius:5px;font-size:12px;outline:none" style-focus="border-color:#2f4fd8"></label>
-          <label style="display:block;margin-bottom:13px"><span style="display:block;font-size:10.5px;font-weight:700;color:#1a55b8;margin-bottom:5px">Assign to</span><select style="width:100%;padding:9px 11px;border:1px solid #e0e4ee;border-radius:5px;font-size:12px;color:#8b93a7"><option>Leave blank to assign to self</option></select></label>
-          <label style="display:block;margin-bottom:13px"><span style="display:block;font-size:10.5px;font-weight:700;color:#1a55b8;margin-bottom:5px">Due Date</span><input placeholder="(Optional)" style="width:100%;padding:9px 11px;border:1px solid #e0e4ee;border-radius:5px;font-size:12px;outline:none"></label>
-          <label style="display:block"><span style="display:block;font-size:10.5px;font-weight:700;color:#1a55b8;margin-bottom:5px">Notes</span><textarea rows="3" placeholder="(Optional)" style="width:100%;padding:9px 11px;border:1px solid #e0e4ee;border-radius:5px;font-size:12px;resize:vertical;outline:none"></textarea></label>
+        <div style="height:220px;position:relative;overflow:hidden">
+          <img src="uploads/emplouee-timesheet-locations.png" alt="{{ taskLoc }} map" style="width:100%;height:100%;object-fit:cover;display:block">
+          <div style="position:absolute;left:16px;top:14px;display:flex;gap:8px">
+            <span style="padding:5px 12px;border-radius:5px;background:#fff;box-shadow:0 1px 4px rgba(20,34,74,.18);font-size:11px;font-weight:700;color:#14224a">Map</span>
+            <span style="padding:5px 12px;border-radius:5px;background:rgba(255,255,255,.7);font-size:11px;font-weight:600;color:#4a5674">Satellite</span>
+          </div>
+          <span style="position:absolute;right:14px;bottom:14px;font-size:9.5px;color:#5a6685;background:rgba(255,255,255,.75);padding:2px 6px;border-radius:3px">Map data ©2026 Google</span>
         </div>
-        <div style="display:flex;gap:9px;justify-content:flex-end;padding:14px 18px;border-top:1px solid #eef0f6">
-          <button onClick="{{ closeModal }}" style="padding:8px 16px;border-radius:5px;border:0;background:#f4f6fb;color:#4a5674;font-size:12px;font-weight:700;cursor:pointer">Close</button>
-          <button onClick="{{ closeModal }}" style="padding:8px 20px;border-radius:5px;border:0;background:#1a55b8;color:#fff;font-size:12px;font-weight:700;cursor:pointer">Save</button>
+        <div style="padding:18px 22px;display:flex;gap:8px">
+          <sc-for list="{{ taskLocAvatars }}" as="a" hint-placeholder-count="7">
+            <span style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10.5px;font-weight:700;background:{{ a.bg }};border:2px solid #fff;box-shadow:0 0 0 1px #eef0f6">{{ a.t }}</span>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;padding:14px 22px;border-top:1px solid #eef0f6;flex-wrap:wrap">
+          <span style="font-size:12px;color:#4a5674">Shop 1007, Westpoint Shopping Centre, Blacktown, NSW 2148</span>
+          <span style="margin-left:auto;display:flex;gap:9px">
+            <button style="padding:8px 16px;border-radius:6px;border:0;background:#5b2ee6;color:#fff;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#4a23c4">Open in Google Maps</button>
+            <button style="padding:8px 14px;border-radius:6px;border:1px solid #e0e4ee;background:#fff;color:#4a5674;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="background:#f7f8fc">More Actions</button>
+          </span>
         </div>
       </div>
     </div>
@@ -2179,7 +2329,7 @@ class Component extends DCLogic {
     tsPerson: 0, tsRow: 1, tsStatus: 'Pending', feedFilter: 'all', confirmed: {},
     wzStep: 1, wzAddr: false, wzInvite: true, wzAreas: 3, wzPeople: 3,
     bizStep: 1, bizName: '', bizMobile: '', bizCountry: '', bizDescribe: '', bizIndustry: '', bizEmployees: '',
-    bizBrings: '', bizPayroll: '', bizWhen: '', bizHeard: '',
+    bizBrings: '', bizPayroll: '', bizWhen: '', bizHeard: '', calOpen: true, tkMenu: null, taskLoc: 'Blacktown Priceline',
     notif: false, userMenu: false, drawer: false, blTab: 'billing', tsMenu: false, tsSubMenu: null, tsRangeTab: 'current', tsLoc: 'P4L GREYSTANES', tsRange: 'Mon 27/07/26 – Sun 02/08/26', exMore: false, exSelected: [], scMenu: null, scOpen: { timeoff: false, admin: true, disp: true }, scLoc: 'Merrylands Priceline', scViewLabel: 'Week by Area', scIns: { stats: false, coverage: true, hours: true },
     menu: null, rowMenu: null, cols: { access: true, loc: true, status: false, email: false, mobile: false, stress: false, training: false, pay: true, payrollId: false, payCal: true, leave: true, connected: false },
     sched: SCHED0, published: true, toast: '', shiftRef: null
@@ -2601,6 +2751,19 @@ class Component extends DCLogic {
       exExport: () => this.flash(st.exSelected.length ? 'Exported ' + st.exSelected.length + ' items to payroll' : 'Select items to export first'),
       exMarkPaid: () => this.flash(st.exSelected.length ? 'Marked ' + st.exSelected.length + ' items as paid' : 'Select items first'),
       meColumns, feedFilters, locNames: LOC_NAMES, posts, taskGroups, locations, onShift,
+      isCalOpen: st.calOpen, toggleCal: () => this.setState(p => ({ calOpen: !p.calOpen })),
+      calArrow: st.calOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+      calDays: [
+        ['Mon', 27, false, [['NM', '#2e9e63'], ['JA', '#4a5674']]],
+        ['Tue', 28, false, [['NM', '#2e9e63'], ['NH', '#4a5674']]],
+        ['Wed', 29, true, [['NM', '#2e9e63'], ['NH', '#4a5674']]],
+        ['Thu', 30, false, [['JA', '#4a5674'], ['KT', '#8b93a7'], ['WS', '#14224a']]],
+        ['Fri', 31, false, [['JA', '#14224a'], ['KT', '#8b93a7'], ['TN', '#4a5674']]],
+        ['Sat', 1, false, [['SL', '#14224a'], ['SN', '#8b93a7']]],
+        ['Sun', 2, false, [['DO', '#14224a'], ['M', '#2e9e63'], ['CE', '#8b93a7']]]
+      ].map(([d, n, today, av]) => ({ d, n, today,
+        fg: today ? '#5b2ee6' : '#14224a', bd: today ? '2px solid #5b2ee6' : '1px solid transparent',
+        av: av.map(([t, bg]) => ({ t, bg })) })),
       locTabs, locDetailName: 'P4L Merrylands WEST',
       ldGeneral: st.locTab === 'general', ldAreas: st.locTab === 'areas',
       ldSettings: st.locTab === 'scheduling' || st.locTab === 'timesheets' || st.locTab === 'notif',
@@ -2738,11 +2901,31 @@ class Component extends DCLogic {
       approveOne: () => { this.setState({ tsStatus: 'Approved' }); this.flash('Timesheet approved · ' + TS_PEOPLE[st.tsPerson].name); },
       approveAll: () => { this.setState({ tsStatus: 'Approved' }); this.flash('Approved 60 timesheets · 258.02 hrs'); },
       analyticsTiles, analyticsChart, classicReports,
-      openPost: () => this.setState({ modal: 'post' }), openTask: () => this.setState({ modal: 'task' }),
+      openPost: () => this.setState({ modal: 'post' }), openTask: () => this.setState({ modal: 'task', tkMenu: null }),
       openAddPeople: () => this.setState({ modal: 'addPeople' }),
+      openTaskLocModal: () => this.setState({ modal: 'taskLoc', tkMenu: null }),
       closeModal: () => this.setState({ modal: null }),
       mLeave: st.modal === 'leave', mPost: st.modal === 'post', mTask: st.modal === 'task',
+      mTaskLoc: st.modal === 'taskLoc',
       mAddPeople: st.modal === 'addPeople', mProfile: st.modal === 'profile', mShift: st.modal === 'shift',
+      tkmLoc: st.tkMenu === 'loc', tkmDate: st.tkMenu === 'date', tkmAdd: st.tkMenu === 'add',
+      toggleTkLoc: () => this.setState(p => ({ tkMenu: p.tkMenu === 'loc' ? null : 'loc' })),
+      toggleTkDate: () => this.setState(p => ({ tkMenu: p.tkMenu === 'date' ? null : 'date' })),
+      toggleTkAdd: () => this.setState(p => ({ tkMenu: p.tkMenu === 'add' ? null : 'add' })),
+      closeTkMenu: () => this.setState({ tkMenu: null }),
+      taskLoc: st.taskLoc,
+      tkLocOptions: LOC_NAMES.map(n => ({ n, w: st.taskLoc === n ? 700 : 500, fg: st.taskLoc === n ? '#5b2ee6' : '#1e2a44',
+        pick: () => this.setState({ taskLoc: n, tkMenu: null }) })),
+      tkMonth: (() => {
+        const cells = [{ num: 29, out: true }, { num: 30, out: true }];
+        for (let d = 1; d <= 31; d++) cells.push({ num: d, out: false });
+        cells.push({ num: 1, out: true }, { num: 2, out: true });
+        return cells.map(c => ({ num: c.num, fg: c.out ? '#c3c9d8' : c.num === 29 ? '#5b2ee6' : '#1e2a44',
+          bg: c.num === 29 && !c.out ? '#ede9ff' : 'transparent', w: c.num === 29 && !c.out ? 700 : 500 }));
+      })(),
+      taskLocAvatars: [
+        ['AD', '#8b93a7'], ['SP', '#8b93a7'], ['JT', '#e8a33d'], ['HH', '#8b93a7'], ['MR', '#e8a33d'], ['TD', '#8b93a7'], ['Z', '#2e9e63']
+      ].map(([t, bg]) => ({ t, bg })),
       leaveRequests: [
         { name: 'Carolyn Looker', type: 'Annual Leave', dates: 'Fri, 10 Jul – Fri, 10 Jul 2026', reason: 'doctors appointment' },
         { name: 'Carolyn Looker', type: 'Annual Leave', dates: 'Fri, 28 Aug – Fri, 28 Aug 2026', reason: 'wedding invitation' },

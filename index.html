@@ -25,6 +25,7 @@
 
 <div style="min-height:100vh;background:#fff;display:flex;flex-direction:column">
 
+  <sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
   <header style="height:76px;flex:none;border-bottom:1px solid #e6e9f0;display:flex;align-items:center;gap:0;padding:0 22px;position:sticky;top:0;background:#fff;z-index:100;overflow:visible">
     <div style="display:flex;align-items:center;gap:9px;flex:none">
       <img src="uploads/fastclock_logo 4.png" alt="FastClock" style="height:60px;width:auto;display:block">
@@ -95,7 +96,7 @@
         <sc-if value="{{ mnUser }}" hint-placeholder-val="{{ false }}">
           <div style="position:absolute;top:48px;right:0;z-index:200;width:290px;background:#fff;border:1px solid #e6e9f0;border-radius:8px;box-shadow:0 16px 44px rgba(20,34,74,.22);padding:14px 0 12px">
             <div style="font-size:10px;font-weight:700;letter-spacing:.09em;color:#8b93a7;padding:0 18px 10px">UNITED WELLNESS GROUP</div>
-            <button onClick="{{ closeUserMenu }}" style="display:flex;gap:12px;align-items:flex-start;width:100%;padding:9px 18px;border:0;background:transparent;cursor:pointer;text-align:left" style-hover="background:#f4f6fb">
+            <button onClick="{{ goAcctOverview }}" style="display:flex;gap:12px;align-items:flex-start;width:100%;padding:9px 18px;border:0;background:transparent;cursor:pointer;text-align:left" style-hover="background:#f4f6fb">
               <svg width="16" height="16" viewBox="0 0 16 16" style="flex:none;margin-top:2px;color:#4a5674"><rect x="2.4" y="2.4" width="11.2" height="11.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></rect><line x1="5" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.4"></line><line x1="5" y1="9" x2="9" y2="9" stroke="currentColor" stroke-width="1.4"></line></svg>
               <span style="flex:1;min-width:0">
                 <span style="display:block;font-size:13px;color:#1e2a44">Account overview</span>
@@ -114,7 +115,7 @@
               </button>
             </sc-for>
             <div style="padding:12px 18px 0">
-              <button onClick="{{ closeUserMenu }}" style="width:100%;padding:10px;border-radius:6px;border:0;background:#f4f6fb;color:#1e2a44;font-size:12.5px;font-weight:600;cursor:pointer">Log out</button>
+              <button onClick="{{ goLogin }}" style="width:100%;padding:10px;border-radius:6px;border:0;background:#f4f6fb;color:#1e2a44;font-size:12.5px;font-weight:600;cursor:pointer">Log out</button>
             </div>
           </div>
         </sc-if>
@@ -1299,6 +1300,215 @@
     </div>
     </sc-if>
 
+    <sc-if value="{{ isAcctOverview }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:40px 34px 60px;max-width:1000px;margin:0 auto">
+      <div style="display:flex;align-items:center;gap:16px;padding-bottom:24px;border-bottom:1px solid #eef0f6;margin-bottom:30px">
+        <div style="width:56px;height:56px;border-radius:50%;background:#e9f0ff;color:#2f4fd8;font-family:'Poppins',sans-serif;font-size:18px;font-weight:600;display:grid;place-items:center;flex:none">UW</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-family:'Poppins',sans-serif;font-size:19px;font-weight:700;color:#14224a">United Wellness Group</div>
+          <div style="display:flex;align-items:center;gap:16px;margin-top:5px;font-size:12.5px;color:#5a6685">
+            <span style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 16 16" style="flex:none"><rect x="1.6" y="3.2" width="12.8" height="9.6" rx="1.6" fill="none" stroke="#8b93a7" stroke-width="1.3"></rect><polyline points="1.6,4.2 8,9 14.4,4.2" fill="none" stroke="#8b93a7" stroke-width="1.3"></polyline></svg>accounts@unitedwellness.com.au</span>
+            <span style="display:inline-flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 16 16" style="flex:none"><path d="M3 2.6c1 0 2 1.6 2 2.6 0 .8-1 1.2-1 2 0 1.6 2.6 4.2 4.2 4.2.8 0 1.2-1 2-1 1 0 2.6 1 2.6 2 0 1.2-1.2 2-2.4 2C6.6 14.4 1.6 9.4 1.6 5.6c0-1.2.8-2.4 2-2.4z" fill="none" stroke="#8b93a7" stroke-width="1.1"></path></svg>0420538319</span>
+          </div>
+        </div>
+        <button style="flex:none;padding:9px 16px;border-radius:6px;border:0;background:#f1efff;color:#5b2ee6;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#eae4ff">Edit Profile</button>
+      </div>
+
+      <div style="display:flex;align-items:center;margin-bottom:16px">
+        <h2 style="margin:0;font-family:'Poppins',sans-serif;font-size:17px;font-weight:700;color:#14224a">Businesses</h2>
+        <button onClick="{{ goAcctWelcome }}" style="margin-left:auto;padding:9px 16px;border-radius:6px;border:0;background:#f1efff;color:#5b2ee6;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#eae4ff">Add a new business</button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="width:300px;flex:none;background:#fff;border:1px solid #e6e9f0;border-radius:12px;padding:26px 22px 22px;text-align:center;box-shadow:0 1px 3px rgba(20,34,74,.06);cursor:pointer" style-hover="border-color:#c9d3f5;box-shadow:0 4px 14px rgba(20,34,74,.1)">
+          <div style="width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:#14224a;color:#fff;font-family:'Poppins',sans-serif;font-size:16px;font-weight:600;display:grid;place-items:center">UW</div>
+          <div style="font-family:'Poppins',sans-serif;font-size:14.5px;font-weight:700;color:#14224a">United Wellness Group</div>
+          <span style="display:inline-block;margin-top:6px;padding:2px 10px;border-radius:99px;background:#f1efff;color:#5b2ee6;font-size:10px;font-weight:700;letter-spacing:.03em">CORE</span>
+          <div style="text-align:left;margin:20px 0;display:flex;flex-direction:column;gap:9px;border-top:1px solid #eef0f6;padding-top:18px">
+            <span style="display:flex;align-items:center;gap:9px;font-size:12px;color:#4a5674"><svg width="13" height="13" viewBox="0 0 16 16" style="flex:none;color:#5b2ee6"><circle cx="8" cy="5.4" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 8.6c-2.4 0-4.4 1.2-4.4 3.4" fill="none" stroke="currentColor" stroke-width="1.3"></path><path d="M10.5 3.4a2.4 2.4 0 0 1 0 4.6" fill="none" stroke="currentColor" stroke-width="1.1"></path></svg>System Administrator</span>
+            <span style="display:flex;align-items:center;gap:9px;font-size:12px;color:#4a5674"><svg width="13" height="13" viewBox="0 0 16 16" style="flex:none;color:#5b2ee6"><path d="M8 14.4S3 10 3 6.2a5 5 0 0 1 10 0c0 3.8-5 8.2-5 8.2z" fill="none" stroke="currentColor" stroke-width="1.3"></path><circle cx="8" cy="6.2" r="1.7" fill="none" stroke="currentColor" stroke-width="1.2"></circle></svg>4 Locations</span>
+            <span style="display:flex;align-items:center;gap:9px;font-size:12px;color:#4a5674"><svg width="13" height="13" viewBox="0 0 16 16" style="flex:none;color:#5b2ee6"><circle cx="8" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M3.2 13.4c0-2.6 2.2-4 4.8-4s4.8 1.4 4.8 4" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>216 People</span>
+          </div>
+          <div style="display:flex;gap:9px">
+            <button style="flex:1;padding:9px;border-radius:6px;border:1px solid #e0e4ee;background:#fff;color:#4a5674;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:#f7f8fc">Settings</button>
+            <button onClick="{{ goMe }}" style="flex:1;padding:9px;border-radius:6px;border:0;background:#5b2ee6;color:#fff;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#4a23c4">Open</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isAcctWelcome }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;min-height:calc(100vh - 76px)">
+      <div style="flex:1;min-width:0;padding:60px 60px 40px">
+        <button onClick="{{ goAcctOverview }}" style="display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;padding:0;color:#5b2ee6;font-size:12.5px;font-weight:600;cursor:pointer;margin-bottom:24px"><svg width="11" height="11" viewBox="0 0 10 10"><polyline points="6.5,1.5 3,5 6.5,8.5" fill="none" stroke="currentColor" stroke-width="1.7"></polyline></svg>Back</button>
+        <h1 style="margin:0 0 30px;font-family:'Poppins',sans-serif;font-size:27px;font-weight:700;color:#14224a;letter-spacing:-.02em">Welcome to FastClock, HR!</h1>
+        <div style="display:flex;gap:20px;flex-wrap:wrap">
+          <div style="width:260px;border:1px solid #e6e9f0;border-radius:10px;padding:28px 24px;text-align:center">
+            <div style="width:120px;height:96px;margin:0 auto 18px;display:grid;place-items:center">
+              <img src="uploads/Do you own a business or manage a team.png" alt="Do you own a business or manage a team?" style="max-width:100%;max-height:100%;display:block">
+            </div>
+            <p style="margin:0 0 20px;font-size:13.5px;font-weight:600;color:#14224a;line-height:1.5">Do you own a business or manage a team?</p>
+            <button onClick="{{ goDiscover }}" style="width:100%;padding:11px;border-radius:7px;border:0;background:#5b2ee6;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#4a23c4">Discover FastClock</button>
+          </div>
+          <div style="width:260px;border:1px solid #e6e9f0;border-radius:10px;padding:28px 24px;text-align:center">
+            <div style="width:120px;height:96px;margin:0 auto 18px;display:grid;place-items:center">
+              <img src="uploads/United Wellness Group.png" alt="Is your team already using FastClock?" style="max-width:100%;max-height:100%;display:block">
+            </div>
+            <p style="margin:0 0 20px;font-size:13.5px;font-weight:600;color:#14224a;line-height:1.5">Is your team already using FastClock?</p>
+            <button onClick="{{ goAcctJoin }}" style="width:100%;padding:11px;border-radius:7px;border:0;background:#f1efff;color:#5b2ee6;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#eae4ff">Join existing team</button>
+          </div>
+        </div>
+      </div>
+      <div style="width:340px;flex:none;overflow:hidden">
+        <img src="uploads/brand-right-panel.svg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isAcctJoin }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;min-height:calc(100vh - 76px)">
+      <div style="flex:1;min-width:0;padding:60px 60px 40px">
+        <button onClick="{{ goAcctWelcome }}" style="display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;padding:0;color:#5b2ee6;font-size:12.5px;font-weight:600;cursor:pointer;margin-bottom:24px"><svg width="11" height="11" viewBox="0 0 10 10"><polyline points="6.5,1.5 3,5 6.5,8.5" fill="none" stroke="currentColor" stroke-width="1.7"></polyline></svg>Back</button>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.09em;color:#8b93a7;margin-bottom:10px">JOIN YOUR TEAM</div>
+        <h1 style="margin:0 0 10px;font-family:'Poppins',sans-serif;font-size:27px;font-weight:700;color:#14224a;letter-spacing:-.02em;max-width:520px">It looks like your email address isn't in FastClock</h1>
+        <p style="margin:0 0 30px;font-size:13px;color:#5a6685">We will ask your manager to invite you</p>
+
+        <label style="display:block;margin-bottom:22px;max-width:340px">
+          <span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">What is the business name would you like to join?</span>
+          <input placeholder="Please input" style="width:100%;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;outline:none" style-focus="border-color:#2f4fd8">
+        </label>
+        <label style="display:block;margin-bottom:30px;max-width:340px">
+          <span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">Manager's email address or phone number?</span>
+          <input placeholder="Contact information" style="width:100%;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;outline:none" style-focus="border-color:#2f4fd8">
+        </label>
+
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <button style="padding:11px 20px;border-radius:7px;border:0;background:#dcdfe8;color:#fff;font-size:12.5px;font-weight:700;cursor:not-allowed;white-space:nowrap">Send reminder</button>
+          <span style="font-size:12.5px;color:#5a6685">Want to create your own business? <a onClick="{{ goMe }}" style="cursor:pointer">Discover FastClock</a></span>
+        </div>
+      </div>
+      <div style="width:340px;flex:none;overflow:hidden">
+        <img src="uploads/brand-right-panel.svg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isAcctDiscover }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;min-height:calc(100vh - 76px)">
+      <div style="flex:1;min-width:0;padding:50px 60px 60px">
+        <button onClick="{{ bizBack }}" style="display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;padding:0;color:#5b2ee6;font-size:12.5px;font-weight:600;cursor:pointer;margin-bottom:22px"><svg width="11" height="11" viewBox="0 0 10 10"><polyline points="6.5,1.5 3,5 6.5,8.5" fill="none" stroke="currentColor" stroke-width="1.7"></polyline></svg>Back</button>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.09em;color:#8b93a7;margin-bottom:8px">STEP {{ bizStep }} OF 3</div>
+
+        <sc-if value="{{ isBizStep1 }}" hint-placeholder-val="{{ true }}">
+          <h1 style="margin:0 0 8px;font-family:'Poppins',sans-serif;font-size:25px;font-weight:700;color:#14224a;letter-spacing:-.02em">Tell us a bit about your business</h1>
+          <p style="margin:0 0 26px;font-size:13px;color:#5a6685">We will personalise your trial experience</p>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:700px;margin-bottom:24px">
+            <label style="display:block">
+              <span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">What is your business name?</span>
+              <input placeholder="Please input" style="width:100%;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;outline:none" style-focus="border-color:#2f4fd8">
+            </label>
+            <label style="display:block">
+              <span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">What is your mobile number?</span>
+              <div style="display:flex;border:1px solid #e0e4ee;border-radius:6px;overflow:hidden">
+                <span style="padding:10px 10px;border-right:1px solid #e0e4ee;font-size:12.5px;color:#4a5674;background:#f7f8fc;white-space:nowrap">+61</span>
+                <input placeholder="412-345-678" style="flex:1;min-width:0;padding:10px 12px;border:0;font-size:12.5px;outline:none">
+              </div>
+            </label>
+          </div>
+
+          <label style="display:block;max-width:340px;margin-bottom:28px">
+            <span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">Country</span>
+            <select style="width:100%;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;outline:none;color:#4a5674;background:#fff">
+              <option>Select</option><option>Australia</option><option>United States</option><option>United Kingdom</option><option>New Zealand</option>
+            </select>
+          </label>
+
+          <div style="font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:12px">What best describes your business?</div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:700px;margin-bottom:28px">
+            <sc-for list="{{ bizDescribeOpts }}" as="o" hint-placeholder-count="5">
+              <button onClick="{{ o.pick }}" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px;border-radius:9px;border:{{ o.bd }};background:{{ o.bg }};cursor:pointer" style-hover="border-color:#c9d3f5">
+                <span style="width:38px;height:38px;border-radius:50%;background:#f1efff;color:#5b2ee6;display:grid;place-items:center"><svg width="17" height="17" viewBox="0 0 16 16"><path d="{{ o.path }}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"></path></svg></span>
+                <span style="font-size:11.5px;font-weight:600;color:#14224a;text-align:center">{{ o.n }}</span>
+              </button>
+            </sc-for>
+          </div>
+
+          <label style="display:block;max-width:340px;margin-bottom:28px">
+            <span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">Select your industry</span>
+            <select style="width:100%;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;outline:none;color:#4a5674;background:#fff">
+              <option>Select</option><option>Hospitality</option><option>Retail</option><option>Healthcare</option><option>Community &amp; Non-profit</option><option>Other</option>
+            </select>
+          </label>
+
+          <div style="font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:12px">How many of your employees will use FastClock?</div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:700px;margin-bottom:30px">
+            <sc-for list="{{ bizEmployeeOpts }}" as="o" hint-placeholder-count="7">
+              <button onClick="{{ o.pick }}" style="padding:12px 10px;border-radius:7px;border:{{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="border-color:#c9d3f5">{{ o.n }}</button>
+            </sc-for>
+          </div>
+
+          <button onClick="{{ bizNext }}" style="padding:11px 26px;border-radius:7px;border:0;background:#5b2ee6;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#4a23c4">Next</button>
+          <p style="margin:18px 0 0;max-width:560px;font-size:10.5px;color:#8b93a7;line-height:1.6">By providing my number, I agree that FastClock may contact me by call or SMS for sales or marketing purposes, including using automated technology or artificial/prerecorded voice. Consent is not a condition of purchase. Msg/data rates may apply.</p>
+        </sc-if>
+
+        <sc-if value="{{ isBizStep2 }}" hint-placeholder-val="{{ false }}">
+          <h1 style="margin:0 0 8px;font-family:'Poppins',sans-serif;font-size:25px;font-weight:700;color:#14224a;letter-spacing:-.02em">Let us get to know you</h1>
+          <p style="margin:0 0 26px;font-size:13px;color:#5a6685">We will personalise your trial experience</p>
+
+          <div style="font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:12px">What brings you to FastClock?</div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px;margin-bottom:30px">
+            <sc-for list="{{ bizBringsOpts }}" as="o" hint-placeholder-count="3">
+              <button onClick="{{ o.pick }}" style="text-align:left;padding:18px 16px;border-radius:9px;border:{{ o.bd }};background:{{ o.bg }};cursor:pointer" style-hover="border-color:#c9d3f5">
+                <span style="width:34px;height:34px;border-radius:9px;background:#f1efff;color:#5b2ee6;display:grid;place-items:center;margin-bottom:12px"><svg width="16" height="16" viewBox="0 0 16 16"><path d="{{ o.path }}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"></path></svg></span>
+                <div style="font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:6px">{{ o.n }}</div>
+                <div style="font-size:11px;color:#5a6685;line-height:1.55">{{ o.d }}</div>
+              </button>
+            </sc-for>
+          </div>
+
+          <div style="font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:4px">What payroll provider do you use?</div>
+          <p style="margin:0 0 14px;font-size:11px;color:#8b93a7">We'll send you some tips on how you can integrate your payroll provider with FastClock</p>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:760px;margin-bottom:30px">
+            <sc-for list="{{ bizPayrollOpts }}" as="o" hint-placeholder-count="9">
+              <button onClick="{{ o.pick }}" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:8px;border:{{ o.bd }};background:{{ o.bg }};cursor:pointer" style-hover="border-color:#c9d3f5">
+                <span style="width:26px;height:26px;flex:none;border-radius:50%;background:{{ o.iconBg }};color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center">{{ o.init }}</span>
+                <span style="font-size:12px;font-weight:600;color:#14224a">{{ o.n }}</span>
+              </button>
+            </sc-for>
+          </div>
+
+          <button onClick="{{ bizNext }}" style="padding:11px 26px;border-radius:7px;border:0;background:#5b2ee6;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#4a23c4">Next</button>
+        </sc-if>
+
+        <sc-if value="{{ isBizStep3 }}" hint-placeholder-val="{{ false }}">
+          <h1 style="margin:0 0 8px;font-family:'Poppins',sans-serif;font-size:25px;font-weight:700;color:#14224a;letter-spacing:-.02em">Let us get to know you</h1>
+          <p style="margin:0 0 26px;font-size:13px;color:#5a6685">We will personalise your trial experience</p>
+
+          <div style="font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:12px">When are you looking to improve the way you process your team's pay?</div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;max-width:700px;margin-bottom:28px">
+            <sc-for list="{{ bizWhenOpts }}" as="o" hint-placeholder-count="3">
+              <button onClick="{{ o.pick }}" style="padding:13px 20px;border-radius:8px;border:{{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="border-color:#c9d3f5">{{ o.n }}</button>
+            </sc-for>
+          </div>
+
+          <label style="display:block;max-width:340px;margin-bottom:30px">
+            <span style="display:block;font-size:12.5px;font-weight:700;color:#14224a;margin-bottom:8px">How did you hear about FastClock?</span>
+            <select style="width:100%;padding:10px 12px;border:1px solid #e0e4ee;border-radius:6px;font-size:12.5px;outline:none;color:#4a5674;background:#fff">
+              <option>Select</option><option>Google search</option><option>Social media</option><option>Referral</option><option>Other</option>
+            </select>
+          </label>
+
+          <button onClick="{{ bizCreate }}" style="padding:11px 26px;border-radius:7px;border:0;background:#5b2ee6;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#4a23c4">Create business</button>
+        </sc-if>
+      </div>
+      <div style="width:340px;flex:none;overflow:hidden">
+        <img src="uploads/brand-right-panel.svg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+    </div>
+    </sc-if>
+
     <sc-if value="{{ isAnalytics }}" hint-placeholder-val="{{ false }}">
     <div style="background:#f7f8fc;padding:28px 24px 60px;min-height:calc(100vh - 76px)">
       <div style="max-width:1000px;margin:0 auto">
@@ -1808,6 +2018,76 @@
   </sc-if>
 
   <button title="Help" style="position:fixed;right:22px;bottom:22px;width:38px;height:38px;border-radius:50%;border:1px solid #e6e9f0;background:#fff;box-shadow:0 4px 14px rgba(20,34,74,.14);color:#5b2ee6;font-size:15px;font-weight:700;cursor:pointer;z-index:60;font-family:'Poppins',sans-serif">?</button>
+  </sc-if>
+
+  <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;min-height:100vh">
+    <div style="width:44%;flex:none;background:#5b2ee6;position:relative;border-radius:0 40px 40px 0;padding:40px;overflow:hidden;display:flex;flex-direction:column">
+      <div style="width:44px;height:44px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center">
+        <img src="uploads/fastclock_logo 4.png" alt="FastClock" style="width:26px;height:auto;display:block">
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center">
+        <div style="width:100%;max-width:440px">
+          <img src="uploads/loginsliderimage.webp" alt="Slide into Messaging+" style="width:100%;border-radius:14px;display:block;margin-bottom:26px">
+          <h2 style="margin:0 0 14px;display:flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-size:23px;font-weight:700;color:#fff">Slide into Messaging+ <svg width="19" height="19" viewBox="0 0 20 20" style="flex:none"><path d="M2.6 4.6h14.8v9.4H8.4L4.8 17V14H2.6z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg></h2>
+          <p style="margin:0 0 20px;font-size:13.5px;color:#e5dcff;line-height:1.7">The business messaging tool built for control, automation and employee engagement has landed. Try Messaging+ and unlock smarter communication with instant shift status visibility, quick smart mentions using @onshift, and more.</p>
+          <a href="#" style="font-size:13px;font-weight:700;color:#fff;text-decoration:underline">Learn more about Messaging+</a>
+          <div style="display:flex;gap:6px;margin-top:34px">
+            <span style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)"></span>
+            <span style="width:18px;height:6px;border-radius:99px;background:#f2b632"></span>
+            <span style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px">
+      <div style="width:100%;max-width:420px">
+        <label style="display:block;margin-bottom:20px">
+          <span style="display:block;font-size:14px;font-weight:700;color:#14224a;margin-bottom:9px">Username or Email</span>
+          <div style="position:relative">
+            <input style="width:100%;padding:14px 44px 14px 16px;border:1px solid #e0e4ee;border-radius:8px;font-size:14px;outline:none" style-focus="border-color:#2f4fd8">
+            <svg width="17" height="17" viewBox="0 0 16 16" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#b7bdcc"><circle cx="8" cy="5.4" r="2.6" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M3 13.6c0-2.5 2.2-3.8 5-3.8s5 1.3 5 3.8" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>
+          </div>
+        </label>
+        <div style="display:flex;align-items:center;margin-bottom:9px">
+          <span style="font-size:14px;font-weight:700;color:#14224a">Password</span>
+          <a href="#" style="margin-left:auto;font-size:13.5px;font-weight:600;color:#5b2ee6">Forgot Password?</a>
+        </div>
+        <label style="display:block;margin-bottom:28px">
+          <div style="position:relative">
+            <input type="password" style="width:100%;padding:14px 44px 14px 16px;border:1px solid #e0e4ee;border-radius:8px;font-size:14px;outline:none" style-focus="border-color:#2f4fd8">
+            <svg width="17" height="17" viewBox="0 0 16 16" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#b7bdcc"><rect x="3.4" y="7.2" width="9.2" height="6.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"></rect><path d="M5.4 7.2V5a2.6 2.6 0 0 1 5.2 0v2.2" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>
+          </div>
+        </label>
+
+        <button onClick="{{ goMe }}" style="width:100%;padding:15px;border-radius:8px;border:0;background:#5b2ee6;color:#fff;font-size:15px;font-weight:700;cursor:pointer" style-hover="background:#4a23c4">Log in</button>
+
+        <div style="display:flex;align-items:center;gap:14px;margin:26px 0">
+          <span style="flex:1;height:1px;background:#eef0f6"></span>
+          <span style="font-size:13px;color:#8b93a7;white-space:nowrap">or login with</span>
+          <span style="flex:1;height:1px;background:#eef0f6"></span>
+        </div>
+
+        <sc-for list="{{ loginProviders }}" as="p" hint-placeholder-count="5">
+          <button style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:12px 16px;border-radius:8px;border:1px solid #e6e9f0;background:#fff;cursor:pointer;margin-bottom:12px" style-hover="background:#f7f8fc;border-color:#dfe3ee">
+            <span style="width:28px;height:28px;flex:none;border-radius:50%;background:{{ p.iconBg }};color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center">{{ p.init }}</span>
+            <span style="font-size:14px;font-weight:600;color:#14224a">{{ p.n }}</span>
+          </button>
+        </sc-for>
+
+        <p style="margin:8px 0 0;text-align:center;font-size:13px;color:#5a6685">Login with a <a href="#">third party service</a></p>
+
+        <div style="text-align:center;margin-top:28px">
+          <a onClick="{{ goAcctJoin }}" style="font-size:13.5px;font-weight:600;cursor:pointer">Join an existing workplace</a>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px">
+          <span style="font-size:13.5px;color:#5a6685">Not using FastClock?</span>
+          <button onClick="{{ goDiscover }}" style="padding:9px 16px;border-radius:7px;border:0;background:#f1efff;color:#5b2ee6;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#eae4ff">Start your free trial</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
 </div>
 
 </x-dc>
@@ -1898,6 +2178,8 @@ class Component extends DCLogic {
     tab: 'me', modal: null, locTab: 'general', profileTab: 'personal', profileIdx: 4,
     tsPerson: 0, tsRow: 1, tsStatus: 'Pending', feedFilter: 'all', confirmed: {},
     wzStep: 1, wzAddr: false, wzInvite: true, wzAreas: 3, wzPeople: 3,
+    bizStep: 1, bizName: '', bizMobile: '', bizCountry: '', bizDescribe: '', bizIndustry: '', bizEmployees: '',
+    bizBrings: '', bizPayroll: '', bizWhen: '', bizHeard: '',
     notif: false, userMenu: false, drawer: false, blTab: 'billing', tsMenu: false, tsSubMenu: null, tsRangeTab: 'current', tsLoc: 'P4L GREYSTANES', tsRange: 'Mon 27/07/26 – Sun 02/08/26', exMore: false, exSelected: [], scMenu: null, scOpen: { timeoff: false, admin: true, disp: true }, scLoc: 'Merrylands Priceline', scViewLabel: 'Week by Area', scIns: { stats: false, coverage: true, hours: true },
     menu: null, rowMenu: null, cols: { access: true, loc: true, status: false, email: false, mobile: false, stress: false, training: false, pay: true, payrollId: false, payCal: true, leave: true, connected: false },
     sched: SCHED0, published: true, toast: '', shiftRef: null
@@ -2223,6 +2505,58 @@ class Component extends DCLogic {
         else { this.setState({ userMenu: false }); this.flash(m.n); }
       } })),
       isBilling: T === 'billing', isEmpDetails: T === 'empDetails',
+      isAcctOverview: T === 'acctOverview', isAcctWelcome: T === 'acctWelcome', isAcctJoin: T === 'acctJoin',
+      goAcctOverview: () => this.setState({ tab: 'acctOverview', userMenu: false, modal: null }),
+      goAcctWelcome: () => this.setState({ tab: 'acctWelcome', userMenu: false, modal: null }),
+      goAcctJoin: () => this.setState({ tab: 'acctJoin', userMenu: false, modal: null }),
+      isAcctDiscover: T === 'acctDiscover',
+      isLogin: T === 'login', isApp: T !== 'login',
+      goLogin: () => this.setState({ tab: 'login', userMenu: false, modal: null }),
+      loginProviders: [
+        ['Facebook', 'F', '#1877f2'], ['Google', 'G', '#ea4335'], ['Apple', 'A', '#14224a'], ['Xero', 'X', '#2f9fe0'], ['Paycor', 'P', '#f2843f']
+      ].map(([n, init, iconBg]) => ({ n, init, iconBg })),
+      goDiscover: () => this.setState({ tab: 'acctDiscover', bizStep: 1, userMenu: false, modal: null }),
+      bizStep: st.bizStep,
+      isBizStep1: st.bizStep === 1, isBizStep2: st.bizStep === 2, isBizStep3: st.bizStep === 3,
+      bizBack: () => st.bizStep === 1 ? this.setState({ tab: 'acctWelcome' }) : this.setState({ bizStep: st.bizStep - 1 }),
+      bizNext: () => this.setState({ bizStep: Math.min(3, st.bizStep + 1) }),
+      bizCreate: () => { this.setState({ tab: 'me', bizStep: 1 }); this.flash('Business created'); },
+      bizDescribeOpts: [
+        ['retail', 'Retail & Hospitality', 'M2 2h1.6l1 8.4a1.6 1.6 0 0 0 1.6 1.4h5.6a1.6 1.6 0 0 0 1.6-1.3L14.4 5H4.2M6 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2M11.4 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2'],
+        ['services', 'Services', 'M2.4 3.4h11.2v7.2H2.4zM1 13.4h14M6 6.2h4'],
+        ['healthcare', 'Healthcare', 'M8 3v10M3 8h10'],
+        ['charity', 'Charity', 'M8 13.6S2 9.6 2 5.8a3 3 0 0 1 6-.4 3 3 0 0 1 6 .4c0 3.8-6 7.8-6 7.8z'],
+        ['other', 'Other', 'M2.4 2.4h4.4v4.4H2.4zM9.2 2.4h4.4v4.4H9.2zM2.4 9.2h4.4v4.4H2.4zM9.2 9.2h4.4v4.4H9.2z']
+      ].map(([k, n, path]) => ({ n, path,
+        bd: st.bizDescribe === k ? '2px solid #5b2ee6' : '1px solid #e6e9f0',
+        bg: st.bizDescribe === k ? '#f8f6ff' : '#fff',
+        pick: () => this.setState({ bizDescribe: k }) })),
+      bizEmployeeOpts: ['1-9', '10-24', '25-49', '50-74', '75-249', '250-749', '750+'].map(n => ({ n,
+        bd: st.bizEmployees === n ? '2px solid #5b2ee6' : '1px solid #e0e4ee',
+        bg: st.bizEmployees === n ? '#f8f6ff' : '#fff',
+        fg: st.bizEmployees === n ? '#5b2ee6' : '#4a5674',
+        pick: () => this.setState({ bizEmployees: n }) })),
+      bizBringsOpts: [
+        ['schedule', 'Save time scheduling', 'I want to know my teams availability, so I can create and share schedules', 'M3 3.4h10v9.2H3zM3 6.4h10M5.6 2v2.4M10.4 2v2.4M6 9.4l1.4 1.4L11 8'],
+        ['track', 'Track hours worked', 'I want a record of when my team works, so I can pay them correctly', 'M8 2.8a5.2 5.2 0 1 0 0 10.4A5.2 5.2 0 0 0 8 2.8M8 5v3.2l2.2 1.4'],
+        ['pay', 'Pay my team', 'I want to run payroll in one system, without messy integrations', 'M8 2.8a5.2 5.2 0 1 0 0 10.4A5.2 5.2 0 0 0 8 2.8M8 5v6M6.4 6.6c0-.9.8-1.4 1.6-1.4s1.6.5 1.6 1.2c0 1.6-3.2.8-3.2 2.4 0 .7.8 1.2 1.6 1.2s1.6-.5 1.6-1.4']
+      ].map(([k, n, d, path]) => ({ n, d, path,
+        bd: st.bizBrings === k ? '2px solid #5b2ee6' : '1px solid #e6e9f0',
+        bg: st.bizBrings === k ? '#f8f6ff' : '#fff',
+        pick: () => this.setState({ bizBrings: k }) })),
+      bizPayrollOpts: [
+        ['xero', 'Xero', '#2f9fe0'], ['myob', 'MYOB', '#c0299e'], ['flare', 'Flare', '#e0b420'], ['quickbooks', 'Quickbooks', '#2e9e63'],
+        ['keypay', 'Keypay', '#14224a'], ['netsuite', 'Netsuite', '#2f4fd8'], ['wageeasy', 'WageEasy', '#5b2ee6'], ['cloudpayroll', 'Cloud Payroll', '#8b93a7'],
+        ['other', 'Other', '#8b93a7']
+      ].map(([k, n, c]) => ({ n, init: n.slice(0, 1), iconBg: c,
+        bd: st.bizPayroll === k ? '2px solid #5b2ee6' : '1px solid #e6e9f0',
+        bg: st.bizPayroll === k ? '#f8f6ff' : '#fff',
+        pick: () => this.setState({ bizPayroll: k }) })),
+      bizWhenOpts: ['As soon as possible', 'In the near future', 'Just looking around'].map(n => ({ n,
+        bd: st.bizWhen === n ? '2px solid #5b2ee6' : '1px solid #e0e4ee',
+        bg: st.bizWhen === n ? '#f8f6ff' : '#fff',
+        fg: st.bizWhen === n ? '#5b2ee6' : '#4a5674',
+        pick: () => this.setState({ bizWhen: n }) })),
       billingTabs: [['general', 'General'], ['billing', 'Billing'], ['subs', 'Subscriptions'], ['invoices', 'Invoices']].map(([k, n]) => ({
         n, pick: () => this.setState({ blTab: k }),
         bg: st.blTab === k ? '#f4f1ff' : '#fff', fg: st.blTab === k ? '#5b2ee6' : (k === 'invoices' ? '#8b5cf6' : '#4a5674'),
